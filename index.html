@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operació Solstici · La Vila d'Hivern</title>
+  <!-- TODO 17: Afegeix aquí el favicon SVG propi (amb data:image/svg+xml o un fitxer). -->
+  <link rel="stylesheet" href="estils.css">
+  <script src="dades.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="salt" href="#contingut">Salta al contingut</a>
+
+  <header class="capcalera">
+    <!-- TODO 17: Pots posar aquí una icona SVG pròpia amb aria-hidden="true". -->
+    <p class="etiqueta">24 de desembre · 18:00</p>
+    <h1>Operació Solstici</h1>
+    <p class="subtitol">Centre de comandament de la Vila d'Hivern</p>
+  </header>
+
+  <main id="contingut" class="contingut">
+    <section class="tauler" aria-labelledby="titol-resum">
+      <h2 id="titol-resum">Resum de la nit</h2>
+      <dl class="resum">
+        <div class="resum__item">
+          <dt>Cartes totals</dt>
+          <dd id="totalCartes">0</dd>
+        </div>
+        <div class="resum__item">
+          <dt>Enllestides</dt>
+          <dd id="totalEnllestides">0</dd>
+        </div>
+        <div class="resum__item">
+          <dt>Pendents</dt>
+          <dd id="totalPendents">0</dd>
+        </div>
+        <div class="resum__item">
+          <dt>Pes pendent (kg)</dt>
+          <dd id="pesPendent">0</dd>
+        </div>
+        <div class="resum__item">
+          <dt>Càrrega del torn (kg)</dt>
+          <dd id="carregaTorn">0 / 25</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="panells">
+      <section class="panell" aria-labelledby="titol-inventari">
+        <h2 id="titol-inventari">Inventari del trineu</h2>
+        <dl class="resum resum--inventari">
+          <div class="resum__item">
+            <dt>Llaços</dt>
+            <dd id="estocLlacos">8</dd>
+          </div>
+          <div class="resum__item">
+            <dt>Mantes</dt>
+            <dd id="estocMantes">5</dd>
+          </div>
+          <div class="resum__item">
+            <dt>Torxes</dt>
+            <dd id="estocTorxes">5</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panell" aria-labelledby="titol-progres">
+        <h2 id="titol-progres">Progrés per districte</h2>
+        <ul id="progresDistrictes" class="progres"></ul>
+      </section>
+    </div>
+
+    <section class="controls" aria-labelledby="titol-controls">
+      <h2 id="titol-controls">Filtres i accions</h2>
+      <div class="controls__graella">
+        <div class="camp">
+          <label for="filtreDistricte">Districte</label>
+          <select id="filtreDistricte">
+            <option value="Tots">Tots els districtes</option>
+            <option value="Centre">Centre</option>
+            <option value="Nord">Nord</option>
+            <option value="Port">Port</option>
+            <option value="Mercat">Mercat</option>
+            <option value="Estació">Estació</option>
+            <option value="Turó">Turó</option>
+          </select>
+        </div>
+        <div class="camp">
+          <label for="filtrePrioritat">Prioritat</label>
+          <select id="filtrePrioritat">
+            <option value="Totes">Totes les prioritats</option>
+            <option value="alta">Alta</option>
+            <option value="mitjana">Mitjana</option>
+            <option value="baixa">Baixa</option>
+          </select>
+        </div>
+        <div class="camp">
+          <label for="filtreTorn">Torn</label>
+          <select id="filtreTorn">
+            <option value="1">Torn 1 · 18:00 a 22:00</option>
+            <option value="2">Torn 2 · 22:00 a 02:00</option>
+            <option value="3">Torn 3 · 02:00 a 06:00</option>
+          </select>
+        </div>
+        <div class="camp">
+          <label for="filtreOrdre">Ordena per</label>
+          <select id="filtreOrdre">
+            <option value="cap">Ordre original</option>
+            <option value="prioritat">Prioritat (alta primer)</option>
+            <option value="pes">Pes (més pes primer)</option>
+          </select>
+        </div>
+        <div class="camp">
+          <label for="cercaDestinatari">Cerca per destinatari o codi</label>
+          <input type="search" id="cercaDestinatari" placeholder="Exemple: port o 0312" autocomplete="off">
+        </div>
+      </div>
+      <div class="controls__accions">
+        <button type="button" id="botoTema" class="boto boto--secundari" aria-pressed="false">Tema clar</button>
+        <button type="button" id="botoReiniciar" class="boto boto--secundari">Reiniciar la nit</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="titol-cartes">
+      <h2 id="titol-cartes">Cartes del torn</h2>
+      <p id="missatgeEstat" class="missatge" role="status" aria-live="polite" aria-atomic="true"></p>
+      <ul id="llistaCartes" class="cartes"></ul>
+    </section>
+
+    <div class="panells">
+      <section class="panell" aria-labelledby="titol-historial">
+        <h2 id="titol-historial">Historial d'accions</h2>
+        <ul id="llistaHistorial" class="historial"></ul>
+      </section>
+
+      <section class="panell" aria-labelledby="titol-notes">
+        <h2 id="titol-notes">Notes de la guàrdia</h2>
+        <label for="notesGuarda">Apunts per al proper torn</label>
+        <textarea id="notesGuarda" rows="6"></textarea>
+      </section>
+    </div>
+
+    <section class="panell" aria-labelledby="titol-informe">
+      <h2 id="titol-informe">Informe de la nit</h2>
+      <button type="button" id="botoInforme" class="boto">Generar informe</button>
+      <pre id="informeNit" class="informe" tabindex="0"></pre>
+    </section>
+  </main>
+
+  <footer class="peu">
+    <p>Pràctica individual de vacances · 1r DAW · Institut MVM</p>
+  </footer>
+</body>
+</html>

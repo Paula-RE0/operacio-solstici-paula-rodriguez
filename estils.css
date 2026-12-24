@@ -1,0 +1,182 @@
+/* Operació Solstici — estils (base mínima de l'esquelet)
+
+   Aquesta base serveix perquè la pàgina s'obri, es llegeixi i es vegi
+   sense errors. No és el disseny final: el completaràs a les tasques 14 a 17
+   del README.md.
+
+   TODO 14: Escriu aquí la teva guia d'estil i el wireframe (vegeu el README).
+   TODO 15: Defineix la paleta, la tipografia, els espais i la maquetació
+            mobile-first amb els dos temes (nit i clar).
+   TODO 16: Completa els estats de les targetes, els botons i el focus visible.
+   TODO 17: Afegeix una icona o un favicon SVG propi a index.html.
+*/
+
+:root {
+  --fons: #ffffff;
+  --superficie: #f4f4f4;
+  --text: #1a1a1a;
+  --vora: #555555;
+  --accio: #1f4e79;
+  --accio-text: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--fons);
+}
+
+.capcalera,
+.contingut,
+.peu {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+.panells {
+  display: block;
+}
+
+.tauler,
+.panell,
+.controls {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--vora);
+  background-color: var(--superficie);
+}
+
+.camp {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+select,
+input,
+textarea,
+.boto {
+  font: inherit;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--vora);
+  background-color: var(--fons);
+  color: var(--text);
+}
+
+.boto {
+  cursor: pointer;
+  background-color: var(--accio);
+  color: var(--accio-text);
+}
+
+.controls__accions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cartes,
+.progres,
+.historial,
+.resum {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resum {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.resum__item {
+  padding: 8px;
+  border: 1px solid var(--vora);
+  background-color: var(--fons);
+}
+
+.resum dd {
+  margin: 4px 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.carta {
+  padding: 16px;
+  border: 1px solid var(--vora);
+  background-color: var(--superficie);
+}
+
+.carta__capcalera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.carta__codi,
+.carta__detall {
+  color: var(--text);
+}
+
+.carta__prioritat {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.boto--carta {
+  margin-top: 12px;
+}
+
+.informe {
+  padding: 12px;
+  border: 1px solid var(--vora);
+  background-color: var(--fons);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accio);
+  outline-offset: 2px;
+}
+
+.salt {
+  display: inline-block;
+  padding: 8px 16px;
+}
+
+@media (min-width: 640px) {
+  .cartes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,307 @@
+/* Operació Solstici — app.js (esquelet)
+   Completa les funcions seguint l'ordre de les tasques del README.md.
+   Normes: noms en català, textContent (mai innerHTML), bucle for...of,
+   createElement, appendChild, addEventListener i localStorage.
+   No facis servir map, filter, reduce, sort, class, fetch, async ni await. */
+
+const CLAU_ESTAT = "operacio_solstici_estat";
+
+const SELECTORS_INVENTARI = {
+  llacos: "#estocLlacos",
+  mantes: "#estocMantes",
+  torxes: "#estocTorxes"
+};
+
+// Estat inicial de la nit.
+let estat = {
+  districteActiu: "Tots",
+  prioritatActiva: "Totes",
+  cerca: "",
+  ordreActiu: "cap",
+  tornActiu: 1,
+  tema: "nit",
+  enllestides: [],
+  inventari: {
+    llacos: INVENTARI_INICIAL.llacos,
+    mantes: INVENTARI_INICIAL.mantes,
+    torxes: INVENTARI_INICIAL.torxes
+  },
+  historial: [],
+  notes: ""
+};
+
+function carregarEstat() {
+  // TODO 1: Llegeix localStorage amb la clau CLAU_ESTAT.
+  // Si no hi ha res o el text no és JSON vàlid, deixa l'estat inicial.
+  // Valida cada camp abans de copiar-lo a estat:
+  // districteActiu (DISTRICTES), prioritatActiva (PRIORITATS),
+  // ordreActiu (ORDENACIONS), cerca (text), tornActiu (1, 2 o 3),
+  // tema ("nit" o "clar"), enllestides (array), inventari (nombres >= 0
+  // per a CLAUS_INVENTARI), historial (array) i notes (text).
+  // ----------------------------------------------------------------------------
+  const text = localStorage.getItem(CLAU_ESTAT);
+  let dades = null;
+  // Intentare leer el JSON, para que no se rompa todo puse un try, por si hay algo mal en el JSON.
+  if (text){
+    try {
+      // Tengo que convertir el texto que esta en JSON a una variable de javascript para ver si es valido.
+      const estatLeible = JSON.parse(text);
+      // Ahora tengo que comprovar si hay algo dentro de estatLible, luego tambien que si hay algo saber si javascript lo trata como un objeto o una array (lista).
+      if (estatLeible && typeof estatLeible === "object" && !Array.isArray(estatLeible)) {
+        // Si pasa todo mi filtro, lo guardare en dades para luego validar cada campo.
+        dades = estatLeible;
+      }
+    } catch (error) {
+      // Si al convertir el JSON a javascript hay algun error, saldra este aviso en consola.
+      console.log("JSON no valido:", error)
+    } 
+  }
+  if (dades) {
+    // Aqui validare todos los campos y guardare los datos.
+    if (DISTRICTES.includes(dades.districteActiu)) estat.districteActiu = dades.districteActiu;
+    if (PRIORITATS.includes(dades.prioritatActiva)) estat.prioritatActiva = dades.prioritatActiva;
+    if (ORDENACIONS.includes(dades.ordreActiu)) estat.ordreActiu = dades.ordreActiu;
+    if (typeof dades.cerca === "string") estat.cerca = dades.cerca;
+    if ([1, 2, 3].includes(dades.tornActiu)) estat.tornActiu = dades.tornActiu;
+    if (["nit", "clar"].includes(dades.tema)) estat.tema = dades.tema;
+    if (Array.isArray(dades.enllestides)) estat.enllestides = [...dades.enllestides];
+    if (dades.inventari && typeof dades.inventari === "object" && !Array.isArray(dades.inventari)) {
+      // Si existe y es un objeto recorrere las 3 unicas claves que hay.
+      for (const clau of CLAUS_INVENTARI) {
+        // Guardo ese valor para luego compararlo que sea un numeor y sea mayor o igual a 0.
+        const valor = dades.inventari[clau];
+        if (typeof valor === "number" && valor >= 0) {
+          estat.inventari[clau] = valor;
+        }
+      }
+    }
+    if (Array.isArray(dades.historial)) estat.historial = [...dades.historial];
+    if (typeof dades.notes === "string") estat.notes = dades.notes;
+  }
+  return estat;
+}
+
+function desarEstat() {
+  // TODO 1: Desa estat a localStorage amb CLAU_ESTAT i JSON.stringify.
+  try {
+    const text = JSON.stringify(estat)
+    localStorage.setItem(CLAU_ESTAT, text)
+  } catch (error) {
+    console.log("No se pudo guardar el estado:", error)
+
+  }
+  
+}
+
+function esEnllestida(id) {
+  // TODO 7: Retorna true si l'id és a estat.enllestides. Pots fer servir indexOf.
+}
+
+function trobarCarta(id) {
+  // TODO 7: Recorre CARTES amb for...of i retorna la carta amb aquest id.
+  // Si no existeix, retorna null.
+}
+
+function calcularCarregaTorn(torn) {
+  // TODO 4: Recorre CARTES amb for...of i suma pesKg de les cartes
+  // del torn indicat que són a estat.enllestides.
+}
+
+function pintarResum() {
+  // TODO 4: Calcula total, enllestides, pendents, pes pendent i
+  // calcularCarregaTorn(estat.tornActiu). Actualitza amb textContent:
+  // #totalCartes, #totalEnllestides, #totalPendents, #pesPendent i
+  // #carregaTorn (format "X / " + CAPACITAT_TORN).
+}
+
+function pintarInventari() {
+  // TODO 4: Per a cada clau de CLAUS_INVENTARI, actualitza amb textContent
+  // l'element indicat a SELECTORS_INVENTARI amb estat.inventari[clau].
+}
+
+function pintarProgresDistrictes() {
+  // TODO 5: Buida #progresDistrictes (sense innerHTML).
+  // Per a cada districte de DISTRICTES (excepte "Tots"), compta les seves
+  // cartes enllestides, el total i el pes pendent amb bucles.
+  // Crea un li.progres__item amb:
+  //   - span.progres__nom amb el nom del districte
+  //   - span.progres__detall amb "X / Y enllestides · Z kg pendents"
+}
+
+function pintarHistorial() {
+  // TODO 5: Buida #llistaHistorial (sense innerHTML).
+  // Si estat.historial és buit, afegeix un li.historial__buit amb el text
+  // "Encara no hi ha cap acció registrada."
+  // Si no, crea un li amb textContent per a cada acció.
+}
+
+function ordenarCartes(llista) {
+  // TODO 3: Ordena la llista segons estat.ordreActiu sense fer servir sort().
+  // "cap" -> deixa l'ordre original.
+  // "prioritat" -> alta, mitjana, baixa (mantén l'ordre entre empatats).
+  // "pes" -> de més pes a menys pes (mantén l'ordre entre empatats).
+  // La forma d'ordenar-la és decisió teva.
+}
+
+function pintarCartes() {
+  // Base mínima: ja es veuen les targetes del torn actiu perquè la pàgina
+  // no arrenqui buida. Completa els filtres, l'ordenació, els estats,
+  // l'aria-label i el clic del botó.
+  const llista = document.querySelector("#llistaCartes");
+  llista.textContent = "";
+
+  for (const carta of CARTES) {
+    if (carta.torn !== estat.tornActiu) {
+      continue;
+    }
+
+    const targeta = document.createElement("li");
+    targeta.className = "carta";
+
+    const capcalera = document.createElement("div");
+    capcalera.className = "carta__capcalera";
+
+    const codi = document.createElement("span");
+    codi.className = "carta__codi";
+    codi.textContent = carta.codi;
+
+    const prioritat = document.createElement("span");
+    prioritat.className = "carta__prioritat carta__prioritat--" + carta.prioritat;
+    prioritat.textContent = "Prioritat " + carta.prioritat;
+
+    capcalera.appendChild(codi);
+    capcalera.appendChild(prioritat);
+
+    const destinatari = document.createElement("h3");
+    destinatari.className = "carta__destinatari";
+    destinatari.textContent = carta.destinatari;
+
+    const detall = document.createElement("p");
+    detall.className = "carta__detall";
+    detall.textContent =
+      carta.districte + " · " + carta.pesKg + " kg · " + NOMS_INVENTARI[carta.requereix];
+
+    const boto = document.createElement("button");
+    boto.type = "button";
+    boto.className = "boto boto--carta";
+    boto.textContent = "Marca com a enllestida";
+
+    targeta.appendChild(capcalera);
+    targeta.appendChild(destinatari);
+    targeta.appendChild(detall);
+    targeta.appendChild(boto);
+    llista.appendChild(targeta);
+  }
+
+  // TODO 2: Afegeix els filtres de torn, districte, prioritat i cerca,
+  // l'ordenació, la classe carta--enllestida, el text Desfés, l'aria-label,
+  // el missatge a #missatgeEstat i el listener del botó (TODO 7).
+  // La base només pinta les cartes del torn actiu sense filtrar ni ordenar.
+}
+
+function canviarDistricte(event) {
+  // TODO 6: estat.districteActiu = event.target.value; desa i repinta.
+}
+
+function canviarPrioritat(event) {
+  // TODO 6: estat.prioritatActiva = event.target.value; desa i repinta.
+}
+
+function canviarCerca(event) {
+  // TODO 6: estat.cerca = event.target.value; desa i repinta.
+}
+
+function canviarTorn(event) {
+  // TODO 6: estat.tornActiu = Number(event.target.value); desa i repinta
+  // el resum i les cartes (també la càrrega del torn).
+}
+
+function canviarOrdre(event) {
+  // TODO 6: estat.ordreActiu = event.target.value; desa i repinta les cartes.
+}
+
+function canviarNotes(event) {
+  // TODO 10: estat.notes = event.target.value; desa l'estat.
+}
+
+function aplicarTema() {
+  // TODO 8: Posa l'atribut data-tema a document.documentElement amb estat.tema
+  // i actualitza aria-pressed de #botoTema ("true" si "clar", "false" si "nit").
+}
+
+function canviarTema() {
+  // TODO 8: Alterna estat.tema entre "nit" i "clar", desa i aplica el tema.
+}
+
+function registrarAccio(text) {
+  // TODO 7: Afegeix text a estat.historial i conserva només les 8 últimes accions.
+}
+
+function alternarEnllestida(id) {
+  // TODO 7: Busca la carta amb trobarCarta(id). Si no existeix, surt.
+  // Si ja és enllestida: treu l'id de estat.enllestides, retorna 1 unitat
+  // del seu material a estat.inventari i registra l'acció "Desfeta...".
+  // Si no és enllestida, comprova abans:
+  //   1) capacitat: calcularCarregaTorn(estat.tornActiu) + carta.pesKg
+  //      no pot superar CAPACITAT_TORN. Si supera, escriu un missatge clar
+  //      a #missatgeEstat i no canviïs res més.
+  //   2) inventari: estat.inventari[carta.requereix] ha de ser > 0.
+  //      Si és 0, escriu un missatge clar a #missatgeEstat i no canviïs res més.
+  // Si passa les dues regles: resta 1 al material, afegeix l'id a
+  // estat.enllestides i registra l'acció "Enllestida...".
+  // Després: desa i torna a pintar resum, inventari, progrés, historial i cartes.
+}
+
+function reiniciarNit() {
+  // TODO 9: Torna a l'estat inicial de partida (filtres, cerca, ordre, torn 1,
+  // enllestides, inventari inicial, historial i notes) però CONSERVA estat.tema.
+  // Desa, sincronitza controls, aplica tema, repinta tots els panells
+  // i buida #informeNit i #missatgeEstat.
+}
+
+function construirInforme() {
+  // TODO 11: Retorna un text amb:
+  //   - títol "INFORME DE LA NIT — OPERACIÓ SOLSTICI"
+  //   - resum: cartes, enllestides, pendents i pes pendent
+  //   - detall per torn 1, 2 i 3: enllestides i "X / 25 kg"
+  //   - detall per districte (sense "Tots"): "X / Y enllestides"
+  //   - inventari restant amb NOMS_INVENTARI
+  //   - historial o "Sense accions registrades."
+  // Calcula-ho tot amb bucles for...of, sense map/filter/reduce.
+}
+
+function generarInforme() {
+  // TODO 11: Escriu construirInforme() a #informeNit amb textContent.
+}
+
+function sincronitzarControls() {
+  document.querySelector("#filtreDistricte").value = estat.districteActiu;
+  document.querySelector("#filtrePrioritat").value = estat.prioritatActiva;
+  document.querySelector("#filtreTorn").value = String(estat.tornActiu);
+  document.querySelector("#filtreOrdre").value = estat.ordreActiu;
+  document.querySelector("#cercaDestinatari").value = estat.cerca;
+  document.querySelector("#notesGuarda").value = estat.notes;
+}
+
+function iniciar() {
+  document.querySelector("#filtreDistricte").addEventListener("change", canviarDistricte);
+  document.querySelector("#filtrePrioritat").addEventListener("change", canviarPrioritat);
+  document.querySelector("#filtreTorn").addEventListener("change", canviarTorn);
+  document.querySelector("#filtreOrdre").addEventListener("change", canviarOrdre);
+  document.querySelector("#cercaDestinatari").addEventListener("input", canviarCerca);
+  document.querySelector("#notesGuarda").addEventListener("input", canviarNotes);
+  document.querySelector("#botoTema").addEventListener("click", canviarTema);
+  document.querySelector("#botoReiniciar").addEventListener("click", reiniciarNit);
+  document.querySelector("#botoInforme").addEventListener("click", generarInforme);
+
+  carregarEstat();
+  sincronitzarControls();
+  aplicarTema();
+  pintarResum();
+  pintarInventari();
+  pintarProgresDistrictes();
+  pintarHistorial();
+  pintarCartes();
+}
+
+iniciar();
