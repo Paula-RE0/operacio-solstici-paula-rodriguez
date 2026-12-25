@@ -174,12 +174,9 @@ function pintarCartes() {
       }
       filtrades.push(carta); // Anyade la carta valida al array que creemos para las que esten ya filtradas
     }
-    // Tengo que ordenar las cartas que ya pasaron por los filtros, de esta manera 1 ALTA, 2 MITJANA y 3 BAIXA.
-    const masPrioritat = {alta: 1, mitjana: 2, baixa: 3};
-    filtrades.sort(function (cartaA, cartaB){
-      return (masPrioritat[cartaA.prioritat] || 99) - (masPrioritat[cartaB.prioritat] || 99);
-    });
-    if (filtrades.length === 0) {
+    // Llamo a la funcion de ordenarCartes, en vez de ordenarlas en esta funcion. (TAREA3)
+    const cartesOrdenades = ordenarCartes(filtrades);
+    if (cartesOrdenades.length === 0) {
       if (missatge) {
         missatge.textContent = "No hi ha cap carta per mostrar amb aquests filtres.";
       }   
@@ -187,7 +184,7 @@ function pintarCartes() {
       if (missatge) {
         missatge.textContent = "";
       }
-      for (const carta of filtrades) {
+      for (const carta of cartesOrdenades) {
         const esEnllestida = estat.enllestides.indexOf(carta.id) !== -1;
         const acciotext = esEnllestida ? "Desfés" : "Marca com a enllestida";
         
