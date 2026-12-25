@@ -148,49 +148,80 @@ function pintarCartes() {
   // no arrenqui buida. Completa els filtres, l'ordenació, els estats,
   // l'aria-label i el clic del botó.
   const llista = document.querySelector("#llistaCartes");
-  llista.textContent = "";
+  const missatge = document.querySelector("#missatgeEstat")
 
-  for (const carta of CARTES) {
-    if (carta.torn !== estat.tornActiu) {
-      continue;
+  if (llista) {
+    llista.textContent = "";
+    const cerca = String(estat.cerca || "").trim().toLowerCase(); // Tengo que limpier los espaciios y pasar la busqueda a minusculas.
+    const filtrades = []; //  Aqui se guardaran las cartas que pasen todos los filtros;
+    for (const carta of CARTES) {
+      if (carta.torn !== estat.tornActiu) {
+        continue;
+      }
+      if (estat.districteActiu !== "Tots" && carta.districte !== estat.districteActiu) {
+        continue;
+      }
+      if (estat.prioritatActiva !== "Totes" && carta.prioritat !== estat.prioritatActiva) {
+        continue;
+      }
+      if (cerca !== "") {
+        // Si hay algo (que debe ser el codi y el destinatari) se tiene que quitar los espacios y ponerlo en minusuclas.
+        const codiText = String(carta.codi || "").trim().toLowerCase();
+        const destText = String(carta.destinatari || "").trim().toLowerCase();
+        if (codiText.indexOf(cerca) === -1 && destText.indexOf(cerca) === -1) {
+          continue;
+        }
+      }
+      filtrades.push(carta); // Anyade la carta valida al array que creemos para las que esten ya filtradas
     }
+    if (filtrades.length === 0) {
+      if (missatge) {
+        missatge.textContent = "No hi ha cap carta per mostrar amb aquests filtres.";
+      }   
+    } else {
+      if (missatge) {
+        missatge.textContent = "";
+      }
+      for (const carta of filtrades) {
+        const targeta = document.createElement("li");
+        targeta.className = "carta";
 
-    const targeta = document.createElement("li");
-    targeta.className = "carta";
+        const capcalera = document.createElement("div");
+        capcalera.className = "carta__capcalera";
 
-    const capcalera = document.createElement("div");
-    capcalera.className = "carta__capcalera";
+        const codi = document.createElement("span");
+        codi.className = "carta__codi";
+        codi.textContent = carta.codi;
 
-    const codi = document.createElement("span");
-    codi.className = "carta__codi";
-    codi.textContent = carta.codi;
+        const prioritat = document.createElement("span");
+        prioritat.className = "carta__prioritat carta__prioritat--" + carta.prioritat;
+        prioritat.textContent = "Prioritat " + carta.prioritat;
 
-    const prioritat = document.createElement("span");
-    prioritat.className = "carta__prioritat carta__prioritat--" + carta.prioritat;
-    prioritat.textContent = "Prioritat " + carta.prioritat;
+        capcalera.appendChild(codi);
+        capcalera.appendChild(prioritat);
 
-    capcalera.appendChild(codi);
-    capcalera.appendChild(prioritat);
+        const destinatari = document.createElement("h3");
+        destinatari.className = "carta__destinatari";
+        destinatari.textContent = carta.destinatari;
 
-    const destinatari = document.createElement("h3");
-    destinatari.className = "carta__destinatari";
-    destinatari.textContent = carta.destinatari;
+        const detall = document.createElement("p");
+        detall.className = "carta__detall";
+        detall.textContent =
+        carta.districte + " · " + carta.pesKg + " kg · " + NOMS_INVENTARI[carta.requereix];
 
-    const detall = document.createElement("p");
-    detall.className = "carta__detall";
-    detall.textContent =
-      carta.districte + " · " + carta.pesKg + " kg · " + NOMS_INVENTARI[carta.requereix];
+        const boto = document.createElement("button");
+        boto.type = "button";
+        boto.className = "boto boto--carta";
+        boto.textContent = "Marca com a enllestida";
 
-    const boto = document.createElement("button");
-    boto.type = "button";
-    boto.className = "boto boto--carta";
-    boto.textContent = "Marca com a enllestida";
-
-    targeta.appendChild(capcalera);
-    targeta.appendChild(destinatari);
-    targeta.appendChild(detall);
-    targeta.appendChild(boto);
-    llista.appendChild(targeta);
+        targeta.appendChild(capcalera);
+        targeta.appendChild(destinatari);
+        targeta.appendChild(detall);
+        targeta.appendChild(boto);
+        llista.appendChild(targeta);
+ 
+      }
+    }
   }
 
   // TODO 2: Afegeix els filtres de torn, districte, prioritat i cerca,
