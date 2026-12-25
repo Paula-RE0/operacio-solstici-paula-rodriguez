@@ -141,6 +141,28 @@ function ordenarCartes(llista) {
   // "prioritat" -> alta, mitjana, baixa (mantén l'ordre entre empatats).
   // "pes" -> de més pes a menys pes (mantén l'ordre entre empatats).
   // La forma d'ordenar-la és decisió teva.
+  let resultat = llista.slice(); // Ago una copia de la lista original para no modificarla.
+
+  if (estat.ordreActiu === "prioritat") {
+    const altes = [];
+    const mitjanes = [];
+    const baixes = [];
+
+    for (const carta of llista) {
+      if (carta.prioritat === "alta") {
+        altes.push(carta);
+      } else if (carta.prioritat === "mitjana") {
+        mitjanes.push(carta);
+      } else {
+        baixes.push(carta);
+      }
+    }
+    // Juntare las 3 arrays que cree en orden de (altas, medias, bajas)
+    resultat = altes.concat(mitjanes, baixes)
+  }
+  
+  return resultat;
+
 }
 
 function pintarCartes() {
