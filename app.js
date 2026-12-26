@@ -105,6 +105,16 @@ function trobarCarta(id) {
 function calcularCarregaTorn(torn) {
   // TODO 4: Recorre CARTES amb for...of i suma pesKg de les cartes
   // del torn indicat que són a estat.enllestides.
+  let carrega = 0;
+
+  for (const carta of CARTES) {
+    // Tengo que comprovar que la catya pertanye al turno y que el is este  en estat.enllestifes.
+    if (carta.torn === torn && estat.enllestides.indexOf(carta.id) !== -1) {
+      carrega += carta.pesKg;
+    }
+  }
+  return carrega;
+
 }
 
 function pintarResum() {
