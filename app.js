@@ -108,13 +108,12 @@ function calcularCarregaTorn(torn) {
   let carrega = 0;
 
   for (const carta of CARTES) {
-    // Tengo que comprovar que la catya pertanye al turno y que el is este  en estat.enllestifes.
+    // Tengo que comprovar que la carta pertanye al turno y que el is este  en estat.enllestifes.
     if (carta.torn === torn && estat.enllestides.indexOf(carta.id) !== -1) {
       carrega += carta.pesKg;
     }
   }
   return carrega;
-
 }
 
 function pintarResum() {
@@ -122,6 +121,26 @@ function pintarResum() {
   // calcularCarregaTorn(estat.tornActiu). Actualitza amb textContent:
   // #totalCartes, #totalEnllestides, #totalPendents, #pesPendent i
   // #carregaTorn (format "X / " + CAPACITAT_TORN).
+  const total = CARTES.length;
+  let enllestides = 0;
+  let pesPendent = 0;
+
+  for (const carta of CARTES) {
+    // Si el id esta en estat.enllestides se suma 1 en enllestides , si no esta se sumara el peskg de la carta a pespendent.
+    if (estat.enllestides.indexOf(carta.id) !== -1) {
+      enllestides += 1;
+    } else {
+      pesPendent += carta.pesKg;
+    }
+  }
+  const pendents = total - enllestides;
+  const carregaTorn = calcularCarregaTorn(estat.tornActiu);
+
+  document.querySelector("#totalCartes").textContent = String(total);
+  document.querySelector("#totalEnllestides").textContent = String(enllestides);
+  document.querySelector("#totalPendents").textContent = String(pendents);
+  document.querySelector("#pesPendent").textContent = String(pesPendent);
+  document.querySelector("#carregaTorn").textContent = carregaTorn + " / " + CAPACITAT_TORN;
 }
 
 function pintarInventari() {
