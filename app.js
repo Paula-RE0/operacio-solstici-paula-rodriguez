@@ -146,6 +146,13 @@ function pintarResum() {
 function pintarInventari() {
   // TODO 4: Per a cada clau de CLAUS_INVENTARI, actualitza amb textContent
   // l'element indicat a SELECTORS_INVENTARI amb estat.inventari[clau].
+  // Tendre que recorres con un for las claves.
+  for (const clau of CLAUS_INVENTARI) {
+    const element = document.querySelector(SELECTORS_INVENTARI[clau]);
+    if (element) { // Compruebo si el elemento existe para no tener errores.
+      element.textContent = String(estat.inventari[clau]); // Escribe el estoc actual.
+    }
+  }
 }
 
 function pintarProgresDistrictes() {
