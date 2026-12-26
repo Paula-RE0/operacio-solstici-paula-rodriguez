@@ -158,11 +158,24 @@ function ordenarCartes(llista) {
       }
     }
     // Juntare las 3 arrays que cree en orden de (altas, medias, bajas)
-    resultat = altes.concat(mitjanes, baixes)
+    resultat = altes.concat(mitjanes, baixes);
   }
-  
+  if (estat.ordreActiu === "pes") {
+    const ordenades = [];
+    for (const carta of llista) {
+      let posicio = ordenades.length;
+      let trobat = false;
+      for (let posicionActual = 0; posicionActual < ordenades.length; posicionActual++) { // suma 1 cada vuelta.
+        if (!trobat && carta.pesKg > ordenades[posicionActual].pesKg) {
+          posicio = posicionActual;
+          trobat = true;
+        }
+      }
+      ordenades.splice(posicio, 0, carta); // Mete la carta en la posicion sin borrar ninguna.
+    }
+    resultat = ordenades;
+  }
   return resultat;
-
 }
 
 function pintarCartes() {
