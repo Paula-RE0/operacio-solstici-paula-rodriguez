@@ -4,5 +4,8 @@ Si que mientras lo hacia para hacer las pruebas no se me hizo comodo el estar en
 Como vi que no funcionaban los botones hice por consola "estat.enllestides = [1]; desarEstat();" para ver si funcionaba el guardado y tammbien que si se reiniciaba la pagina seguia guardado.
 Ya por ultimo subi todos lo archivos porque empezare a hacer todo por git porque se me hace mas comodo, y aparte que tambien hice el repositorio...la rama...
 -------------------------------------------------------------------------------------------------------------------------------------------
-25/12/2026 = Hize la tarea 2 (fichero -> app.js): Luego lo explico todo, puede que haga la tarea 3 mas tarde. Por ahora ya finalize la tarea 2.
+25/12/2026 = Hize la tarea 2 y 3 (fichero -> app.js): Por un lado en la tarea 2 hice lo que pidio los filtros y la busqueda/cerca en pintarCartes(), luego en la tarea 3 hacer una ordenacion por la prioridad y por el peso en ordenarCartes().
+Ubo en una parte que me lie bastante, pensaba que tenia que hacer la ordenacion en la tarea 2  luego vi que no que era en la 3 y pude arreglarlo sin problema.
+Algunas cosas las busco por 3wschools y me ayuda mucho para aprender nuevas cosas.
+-------------------------------------------------------------------------------------------------------------------------------------------
 
