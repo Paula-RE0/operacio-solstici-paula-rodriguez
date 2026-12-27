@@ -162,6 +162,56 @@ function pintarProgresDistrictes() {
   // Crea un li.progres__item amb:
   //   - span.progres__nom amb el nom del districte
   //   - span.progres__detall amb "X / Y enllestides · Z kg pendents"
+  const llistaDistrictes = document.querySelector("#progresDistrictes");
+  // Para ahorrarme problemas, are que mire si en la variable que cree no se guardo nada...por si no existe progresDistrictes, pues que devuelva nada.
+  if (!llistaDistrictes){
+    return;
+  }
+
+  // Aqui lo que primero pide el enunciado, vaciar progresDistrictes sin innerHTML.
+  llistaDistrictes.textContent = "";
+  
+  for (const districte of DISTRICTES) {
+    if (districte === "Tots") {
+      continue;
+    }
+
+    let total = 0;
+    let enllestides = 0;
+    let pesPendent = 0;
+
+    // Tengo que hacer un bucle for para recorrer todas las cartas para encontrar las que pertenecen al districto.
+    // Si son del districto se suma 1 al total de cartas del districto y se comprueba si el id de la carta esta en la lista de enllestides, si si esta se suma 1 a enllestides.
+    // Si no esta el id de la carta en enllestides pues se suma el peso a los kilos que estan pendientes al distrito.
+    for (const carta of CARTES) {
+      if (carta.districte === districte) {
+        total += 1;
+        if (estat.enllestides.indexOf(carta.id) !== -1) {
+          enllestides += 1;
+        } else {
+          pesPendent += carta.pesKg;
+        }
+      }
+    }
+
+    // Tengo que crear un nuevo elemento li para la fila del districto y anyadirle la clase CSS progres__item.
+    const item = document.createElement("li");
+    item.className = "progres__item";
+
+    // Tengo que crear un span, para mostrar el nombre del districto. Luego ponerle la clase del CSS progres__nom y luego poner el el nombre con texto dentro del span.
+    const nom = document.createElement("span");
+    nom.className = "progres__nom";
+    nom.textContent = districte;
+
+    // Aqui mas o menos igual que el otro crear un span pero aqui para poner un resumen numerico.
+    const detall = document.createElement("span");
+    detall.className = "progres__detall";
+    detall.textContent = enllestides + " / " + total + " enllestides · " + pesPendent + " kg pendents ";
+
+    item.appendChild(detall); // Tanto detall como nom los dos span se meten dentro del li.
+    item.appendChild(nom);
+    llistaDistrictes.appendChild(item); // SE anyade el li completo a la lista de  progresDistrictes en lo que es el DOM.
+  }
 }
 
 function pintarHistorial() {
