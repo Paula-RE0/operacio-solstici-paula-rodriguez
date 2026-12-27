@@ -219,6 +219,24 @@ function pintarHistorial() {
   // Si estat.historial és buit, afegeix un li.historial__buit amb el text
   // "Encara no hi ha cap acció registrada."
   // Si no, crea un li amb textContent per a cada acció.
+  const llistaHistorial = document.querySelector("#llistahistorial");
+  if (llistaHistorial) {
+    llistaHistorial.textContent = "";
+    
+    // Si el historial esta vacio tiene que mostrar un li con un aviso de que no hay acciones, pero si tiene algun elemento debe dcrear un li por cada accion que pase y lo anyade a la lista
+    if (estat.historial.length === 0) {
+      const buit = document.createElement("li");
+      buit.className = "historial__buit";
+      buit.textContent = "Encara no hi ha cap accio registrada";
+      llistaHistorial.appendChild(buit);  
+    } else {
+      for (const accio of estat.historial) {
+        const item = document.createElement("li");
+        item.textContent = accio
+        llistaHistorial.appendChild(item)
+      }
+    }
+  }
 }
 
 function ordenarCartes(llista) {
