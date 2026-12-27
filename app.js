@@ -219,7 +219,7 @@ function pintarHistorial() {
   // Si estat.historial és buit, afegeix un li.historial__buit amb el text
   // "Encara no hi ha cap acció registrada."
   // Si no, crea un li amb textContent per a cada acció.
-  const llistaHistorial = document.querySelector("#llistahistorial");
+  const llistaHistorial = document.querySelector("#llistaHistorial");
   if (llistaHistorial) {
     llistaHistorial.textContent = "";
     
@@ -380,23 +380,39 @@ function pintarCartes() {
 
 function canviarDistricte(event) {
   // TODO 6: estat.districteActiu = event.target.value; desa i repinta.
+  estat.districteActiu = event.target.value;
+  desarEstat();
+  pintarCartes();
 }
 
 function canviarPrioritat(event) {
   // TODO 6: estat.prioritatActiva = event.target.value; desa i repinta.
+  estat.prioritatActiva = event.target.value;
+  desarEstat();
+  pintarCartes();
 }
 
 function canviarCerca(event) {
   // TODO 6: estat.cerca = event.target.value; desa i repinta.
+  estat.cerca = event.target.value;
+  desarEstat();
+  pintarCartes();
 }
 
 function canviarTorn(event) {
   // TODO 6: estat.tornActiu = Number(event.target.value); desa i repinta
   // el resum i les cartes (també la càrrega del torn).
+  estat.tornActiu = Number(event.target.value);
+  desarEstat();
+  pintarCartes();
+  pintarResum();
 }
 
 function canviarOrdre(event) {
   // TODO 6: estat.ordreActiu = event.target.value; desa i repinta les cartes.
+  estat.ordreActiu = event.target.value;
+  desarEstat();
+  pintarCartes();
 }
 
 function canviarNotes(event) {
