@@ -101,6 +101,13 @@ function esEnllestida(id) {
 function trobarCarta(id) {
   // TODO 7: Recorre CARTES amb for...of i retorna la carta amb aquest id.
   // Si no existeix, retorna null.
+  let trobada = null;
+  for (const carta of CARTES) {
+    if (carta.id === id) {
+      trobada = carta;
+    }
+  }
+  return trobada;
 }
 
 function calcularCarregaTorn(torn) {
