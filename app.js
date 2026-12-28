@@ -95,6 +95,7 @@ function desarEstat() {
 
 function esEnllestida(id) {
   // TODO 7: Retorna true si l'id és a estat.enllestides. Pots fer servir indexOf.
+  return estat.enllestides.indexOf(id) !== -1;
 }
 
 function trobarCarta(id) {
