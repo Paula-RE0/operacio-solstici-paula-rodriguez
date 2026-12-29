@@ -435,12 +435,16 @@ function aplicarTema() {
 
   const botoTema = document.querySelector("#botoTema");
   if (botoTema) {
-    botoTema.setAttribute("aria-pressed", tema == "clar" ? "true" : "false")
+    botoTema.setAttribute("aria-pressed", tema == "clar" ? "true" : "false");
   }
 }
 
 function canviarTema() {
   // TODO 8: Alterna estat.tema entre "nit" i "clar", desa i aplica el tema.
+  estat.tema = estat.tema === "clar" ? "nit" : "clar";
+  desarEstat();
+  aplicarTema();
+
 }
 
 function registrarAccio(text) {
