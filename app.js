@@ -425,6 +425,11 @@ function canviarOrdre(event) {
 
 function canviarNotes(event) {
   // TODO 10: estat.notes = event.target.value; desa l'estat.
+  // Copia el texto  actual de notas al estado de memoria y luego  guardo el estado actualizado en el localstorage.
+  // A lo mejor pongo como un poco dde seguridad, asegurandome que existe el evento por si acaso pero por ahora no.
+  estat.notes = event.target.value;
+  desarEstat();
+
 }
 
 function aplicarTema() {
