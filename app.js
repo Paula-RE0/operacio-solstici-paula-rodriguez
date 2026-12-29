@@ -430,6 +430,13 @@ function canviarNotes(event) {
 function aplicarTema() {
   // TODO 8: Posa l'atribut data-tema a document.documentElement amb estat.tema
   // i actualitza aria-pressed de #botoTema ("true" si "clar", "false" si "nit").
+  const tema = estat.tema === "clar" ? "clar" : "nit";
+  document.documentElement.setAttribute("data-tema", tema);
+
+  const botoTema = document.querySelector("#botoTema");
+  if (botoTema) {
+    botoTema.setAttribute("aria-pressed", tema == "clar" ? "true" : "false")
+  }
 }
 
 function canviarTema() {
