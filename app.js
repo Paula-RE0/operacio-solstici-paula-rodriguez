@@ -439,6 +439,9 @@ function canviarTema() {
 function registrarAccio(text) {
   // TODO 7: Afegeix text a estat.historial i conserva només les 8 últimes accions.
   estat.historial.push(text);
+  while (estat.historial.length > 8) {
+    estat.historial.shift();
+  }
 
 }
 
