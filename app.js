@@ -438,6 +438,8 @@ function canviarTema() {
 
 function registrarAccio(text) {
   // TODO 7: Afegeix text a estat.historial i conserva només les 8 últimes accions.
+  estat.historial.push(text);
+
 }
 
 function alternarEnllestida(id) {
@@ -454,6 +456,7 @@ function alternarEnllestida(id) {
   // estat.enllestides i registra l'acció "Enllestida...".
   // Després: desa i torna a pintar resum, inventari, progrés, historial i cartes.
   const carta = trobarCarta(id); // Busca y guarda la carta con ese id.
+  const missatge = document.querySelector("#missatgeEstat");
 
   if (carta) {
     const posicio = estat.enllestides.indexOf(id); // Busco la posicion del id enllestidws, si no estra es -1.
