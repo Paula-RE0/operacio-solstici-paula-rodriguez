@@ -453,6 +453,53 @@ function alternarEnllestida(id) {
   // Si passa les dues regles: resta 1 al material, afegeix l'id a
   // estat.enllestides i registra l'acció "Enllestida...".
   // Després: desa i torna a pintar resum, inventari, progrés, historial i cartes.
+  const carta = trobarCarta(id); // Busca y guarda la carta con ese id.
+
+  if (carta) {
+    const posicio = estat.enllestides.indexOf(id); // Busco la posicion del id enllestidws, si no estra es -1.
+    const material = carta.requereix;
+    const textCarta = ' La carta ' + carta.codi + " (" + carta.destinatari + ") ";
+    let canviEstat = false;
+
+    // Tiene que mirar si desmarcar la carta ya echa o hacer las comprobaciones para marcarla.
+    if (posicio !== -1) {
+      // (desmarca) Tiene que quitar la carta de estat.enllestides, le devuelve 1 de material y lo anota en el historial.
+      estat.enllestides.splice(posicio, 1);
+      estat.inventari[material] += 1;
+      registrarAccio("Desfeta" + textCarta);
+      canviEstat = true;
+    } else {
+      const carregaActual = calcularCarregaTorn(estat.tornActiu);
+      const faltaCapacitat = carregaActual + carta.pesKg > CAPACITAT_TORN;
+      const faltaMaterial = estat.inventari[material] <= 0;
+
+      if (faltaCapacitat) {
+        if (missatge) {
+          missatge.textContent = "Capacitat superada al torn" + estat.tornActiu + "|" + carregaActual + "kg +" + carta.pesKg + "kg >" + CAPACITAT_TORN + "kg.";
+        }
+      } else if (faltaMaterial){
+        if (missatge) {
+          missatge.textContent = "No queden unitat de" + NOMS_INVENTARI[material];
+        }
+      } else {
+        estat.inventari[material] -= 1;
+        estat.enllestides.push(id);
+        registrarAccio("Enllestida" + textCarta);
+        canviEstat = true;
+      }
+    }
+    if (canviEstat) {
+      if (missatge) {
+        missatge.textContent = "";
+      }
+      desarEstat();
+      pintarResum();
+      pintarCartes();
+      pintarInventari();
+      pintarHistorial();
+      pintarProgresDistrictes();
+    }
+  }
 }
 
 function reiniciarNit() {
