@@ -430,18 +430,19 @@ function canviarNotes(event) {
 function aplicarTema() {
   // TODO 8: Posa l'atribut data-tema a document.documentElement amb estat.tema
   // i actualitza aria-pressed de #botoTema ("true" si "clar", "false" si "nit").
-  const tema = estat.tema === "clar" ? "clar" : "nit";
-  document.documentElement.setAttribute("data-tema", tema);
+  const tema = estat.tema === "clar" ? "clar" : "nit"; // Valido el tema de manera que si no es "clar" fuerce la "nit" por seguridad
+  document.documentElement.setAttribute("data-tema", tema); // Escribe el atributo data-name en la etiqueta del html
 
   const botoTema = document.querySelector("#botoTema");
   if (botoTema) {
-    botoTema.setAttribute("aria-pressed", tema == "clar" ? "true" : "false");
+    botoTema.setAttribute("aria-pressed", tema == "clar" ? "true" : "false"); // Marca "true" en clar y "false" en nit.
   }
 }
 
 function canviarTema() {
   // TODO 8: Alterna estat.tema entre "nit" i "clar", desa i aplica el tema.
-  estat.tema = estat.tema === "clar" ? "nit" : "clar";
+  estat.tema = estat.tema === "clar" ? "nit" : "clar"; // Va alternando el estado en memoria entre clar y nit.
+  // Luego tiene que guardar el estado para actualizarlo al localstorage y sincronizarlo con el DOM con el aplicarTema.
   desarEstat();
   aplicarTema();
 
@@ -453,7 +454,6 @@ function registrarAccio(text) {
   while (estat.historial.length > 8) {
     estat.historial.shift();
   }
-
 }
 
 function alternarEnllestida(id) {
