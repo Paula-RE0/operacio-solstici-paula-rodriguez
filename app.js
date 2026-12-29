@@ -525,6 +525,7 @@ function alternarEnllestida(id) {
       if (missatge) {
         missatge.textContent = "";
       }
+
       desarEstat();
       pintarResum();
       pintarCartes();
@@ -540,6 +541,42 @@ function reiniciarNit() {
   // enllestides, inventari inicial, historial i notes) però CONSERVA estat.tema.
   // Desa, sincronitza controls, aplica tema, repinta tots els panells
   // i buida #informeNit i #missatgeEstat.
+  // Lo unico que hice fue conservar el estat.tema y restaurar todo lo demas al estado inicial.
+  estat.districteActiu = "Tots";
+  estat.prioritatActiva = "Tots";
+  estat.cerca = "";
+  estat.ordreActiu = "cap";
+  estat.tornActiu = 1;
+  estat.enllestides = [];
+  estat.inventari = {
+    llacos: INVENTARI_INICIAL.llacos,
+    mantes: INVENTARI_INICIAL.mantes,
+    torxes: INVENTARI_INICIAL.torxes
+  };
+  estat.historial = []; // Vacio el historial de acciones.
+  estat.notes = ""; // Borro las notas.
+
+  // Limpio todo el informe de las noche.
+  const informeNit = document.querySelector("#informeNit");
+  if (informeNit) {
+    informeNit.textContent = "";
+  }
+
+  // Limpio todo el tecto del mesaje del estado.
+  const missatgeEstat = document.querySelector("#missatgeEstat");
+  if (missatgeEstat) {
+    missatgeEstat.textContent = "";
+  }
+
+  desarEstat();
+  sincronitzarControls();
+  aplicarTema();
+  pintarResum();
+  pintarCartes();
+  pintarInventari();
+  pintarHistorial();
+  pintarProgresDistrictes();
+  
 }
 
 function construirInforme() {
