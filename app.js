@@ -450,8 +450,8 @@ function canviarTema() {
 
 function registrarAccio(text) {
   // TODO 7: Afegeix text a estat.historial i conserva només les 8 últimes accions.
-  estat.historial.push(text);
-  while (estat.historial.length > 8) {
+  estat.historial.push(text); // Tiene que anyadir una nueva accion al final del historial.
+  while (estat.historial.length > 8) { // Si supera el limite de las 8 entradas, ellimina la accion mas antigua del principio.
     estat.historial.shift();
   }
 }
@@ -472,8 +472,13 @@ function alternarEnllestida(id) {
   const carta = trobarCarta(id); // Busca y guarda la carta con ese id.
   const missatge = document.querySelector("#missatgeEstat");
 
+  // Solo tiene que continuar si existe uan carta con el id, si continua:
+  // - Se buscara la posicion del id, devolvera -1 si no esta.
+  // - Se guardara el tipo de material que necesita la carta.
+  // - Contrui lo que es el texto descriptivo de la carta.
+  // - Y por ultimo indique si hubo algun cambio valido para guardar.
   if (carta) {
-    const posicio = estat.enllestides.indexOf(id); // Busco la posicion del id enllestidws, si no estra es -1.
+    const posicio = estat.enllestides.indexOf(id); 
     const material = carta.requereix;
     const textCarta = ' La carta ' + carta.codi + " (" + carta.destinatari + ") ";
     let canviEstat = false;
@@ -485,11 +490,21 @@ function alternarEnllestida(id) {
       estat.inventari[material] += 1;
       registrarAccio("Desfeta" + textCarta);
       canviEstat = true;
-    } else {
+    } else { // Si la carta aun no estaba completa y tiene que hacer las comprobaciones.
+      // Entonces calculara el peso actual que se acumulo en el turno activo, se comrpovara si anyadir la carta supera la capacidad maxima y se comprovara si no queda nada del inventario del material que se requiere.
       const carregaActual = calcularCarregaTorn(estat.tornActiu);
       const faltaCapacitat = carregaActual + carta.pesKg > CAPACITAT_TORN;
       const faltaMaterial = estat.inventari[material] <= 0;
 
+      // Si supera la capacidad del turno:
+      // - Primero comprueba que exista ele elemento del missatgeEstat y luego que muestre el aviso de exceso de peso.
+      // - Si no supera el peso pero si laq falta de material:
+      //    - Entonces tengo que comprobar que exista el elemento del misstageEstat y luego que muestre el aviso de falta de material.
+      //    - Si cumple tanto capacidad y inventario.
+      //      - Tiene que restar 1 unidad del material utilizado.
+      //      - Anyadir el id a la lista de las cartas completadas.
+      //      - Luego registra el historial que se completo la carta.
+      //      - Por ultimo marco que el estado cambio. 
       if (faltaCapacitat) {
         if (missatge) {
           missatge.textContent = "Capacitat superada al torn" + estat.tornActiu + "|" + carregaActual + "kg +" + carta.pesKg + "kg >" + CAPACITAT_TORN + "kg.";
@@ -505,6 +520,7 @@ function alternarEnllestida(id) {
         canviEstat = true;
       }
     }
+    // Si se modifico el estado, se limpiare cualquier mensaje de error anterior y guardara desarEstat(), pintarResum(), pintarCartes(), pintarInventari(), pintarHistorial(), pintarProgresDistrictes().
     if (canviEstat) {
       if (missatge) {
         missatge.textContent = "";
